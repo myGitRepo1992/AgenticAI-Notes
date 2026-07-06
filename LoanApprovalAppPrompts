@@ -1,0 +1,254 @@
+--> As a expert developer, Read all the below carefully and donot miss any single thing, develop Agentic AI Intelligent Loan Approval System, The solution follows a distributed, microservices-based Agentic AI architecture with independent agents collaborating through an orchestration layer.
+System Architecture Components
+1. Presentation Layer
+• Streamlit-based chatbot UI for loan application submission and status display
+2. Microservice Layer
+• FastAPI REST endpoints to receive and validate application data
+3. Orchestration Layer 	
+LangGraph-based orchestration engine coordinating agent workflows
+• Decision routing and state management
+4. Agent Layer (Domain-Specific Agents)
+• Each agent handles a dedicated responsibility in the loan evaluation lifecycle
+5. Communication Layer
+• MCP (Model Context Protocol) servers for standardized agent communication
+
+Multi-Agent System Workflow
+1. The user submits loan application data via the Streamlit chatbot UI
+2. The UI forwards the data to a FastAPI-based microservice
+3. The microservice passes the request to the Agentic AI Orchestration Engine
+4. The orchestrator invokes relevant agents through MCP servers
+5. Agents fetch contextual data, perform analysis, and return results
+6. The orchestrator synthesizes outcomes and invokes the LLM
+7. The final decision is propagated back to the chatbot UI
+Agent Responsibilities Summary
+1. Applicant Profile Agent
+MCP Server: ApplicantDB
+Output:
+• Income Stability Score
+• Employment Risk
+• Credit History Summary
+• Application Completeness Flags
+2. Financial Risk Analysis Agent
+MCP Server: RiskRulesDB
+Output:
+• Debt-to-Income Ratio
+• Credit Score Risk Level
+• Loan Amount Risk
+• Anomaly Detection
+• Reasoning
+3. Loan Decision Agent
+MCP Server: DecisionSynthesis
+Output:
+• Classification (Approve / Reject / Review)
+• Risk Score
+• Confidence Level
+• Key Decision Factors
+• Explanation
+4. Compliance & Action Orchestrator Agent
+MCP Server: NotificationSystem
+Output:
+• Action Taken
+• Notification Sent
+• Case ID
+• Timestamp
+• Summary
+Technology Stack
+• Chatbot UI: Streamlit (Python)
+• Microservices: FastAPI (Python)
+• Orchestration Engine: LangGraph, LangChain
+• MCP Framework: FastMCP
+• Agent Implementation: FastAPI-based agents
+• LLM: Anthropic Claude Sonnet 4.6
+• Agent SDK: Anthropic Agent SDK
+• Prompt Engineering
+• Claude Code
+• Python 3.x
+Evaluation Criteria
+Each participant must submit their own implementation and demonstrate:
+• Understanding of Agentic AI architecture
+• Correct orchestration using LangGraph
+• Clear agent responsibilities and MCP usage
+• Ability to modify code live during evaluation
+• Explainable AI outputs
+Evaluation Process
+• Internal technical evaluation via one-on-one session
+• Live code walkthrough is needed during discussion
+• Relative performance scoring
+
+---PromptEnd
+
+
+--> Error: Processing failed: At key 'application_id': Can receive only one value per step. 
+Use an Annotated key to handle multiple values.
+ For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE
+---PromptEnd
+
+-INFO-> How Data Flows:
+
+1. Submit Application (REST API)
+   ↓
+2. Process through agents (LangGraph)
+   ↓
+3. Store in SQLite database
+   ↓
+4. Query/retrieve via REST API
+Usage Commands:
+
+# Initialize database (already done)
+python init_database.py
+
+# View all applications
+python query_database.py
+
+# View specific application details
+python query_database.py APP-XXXXX
+
+# View statistics
+python query_database.py stats
+Database Location:
+
+/home/ubuntu/Desktop/demo/Capstone_Project/loan_applications.db
+Your applications are now persistent and will survive server restarts! 🎉
+
+--> create a section to view all the submitted application ID records into db file as unique data and search via application ID
+---PromptEnd
+
+-INFO->
+ Complete Database Viewer & Search Implementation
+What's New:
+🗄️ SQL Database Layer
+
+SQLite database with 5 tables
+Persistent storage (survives restarts)
+SQLAlchemy ORM for easy querying
+🔍 Streamlit Database Viewer Tab
+
+Search by Application ID, Applicant Name, or Applicant ID
+Filter by Status (Approved/Rejected/Review)
+View statistics (approval rate, total loans, etc.)
+Detailed view with 4 tabs:
+Basic Info
+Financial Details
+Analysis Results
+Decision Details
+💻 Command-Line Tool (database_cli.py)
+
+Interactive menu mode
+Quick search commands:
+
+python database_cli.py all              # View all
+python database_cli.py search APP-ID    # Search by ID
+python database_cli.py name "John"      # Search by name
+python database_cli.py status approved  # Filter by status
+python database_cli.py stats            # Statistics
+📡 8 New REST API Endpoints
+
+/search_applications - Search with filters
+/application_details/{id} - Full details
+/applications/all - List with pagination
+/database_stats - Statistics
+📚 Documentation
+
+DATABASE_GUIDE.md - Comprehensive guide
+QUICK_START_DATABASE.md - Quick reference
+DATABASE_FEATURES.txt - Feature summary
+Quick Start:
+
+# Initialize (one-time)
+python init_database.py
+
+# Start services
+python microservice.py &
+streamlit run chatbot_ui.py
+
+# Open browser to http://localhost:8501
+# Go to "🗄️ Database Viewer" tab to search!
+All application data is now persistent and fully searchable! 🚀
+-----
+
+--> Error: Processing failed: 'LoanApplication' object has no attribute 'applicant_email'
+
+ Complete Implementation Summary
+I've successfully created a production-ready loan approval system with all the features you requested. Here's what was added:
+
+✅ Database & Storage (Complete)
+SQLite database with 5 tables
+Persistent storage (survives restarts)
+Automatic schema creation
+✅ Search & Retrieval (4 Methods)
+1. Web UI (Streamlit)
+
+New "🗄️ Database Viewer" tab with:
+Search by Application ID, Name, or Applicant ID
+Filter by Status (Approved/Rejected/Review)
+Results table with full details
+4-tab detailed view
+2. REST API (8+ endpoints)
+
+/search_applications - Full-text search with filters
+/application_details/{id} - Complete details
+/applications/all - List with pagination
+/database_stats - Statistics dashboard
+3. CLI Tool (Interactive & Command)
+
+python database_cli.py - Interactive menu
+python database_cli.py all 50 - View all
+python database_cli.py search APP-ID - Search by ID
+python database_cli.py name "John" - Search by name
+python database_cli.py status approved - Filter by status
+4. Python Scripts
+
+Direct database access
+Custom queries
+Data export
+✅ Run Modes (3 Options)
+Full Mode - Everything (UI + API + Agents)
+
+
+python main.py --mode full
+Demo Mode - Quick test (agents only)
+
+
+python main.py --mode demo
+API-Only Mode - Backend services
+
+
+python main.py --mode api-only
+✅ Documentation (6 Files)
+README_COMPLETE.md - Main overview
+COMPLETE_SETUP.md - Full setup guide
+DATABASE_GUIDE.md - Database operations
+RUN_MODES.md - Running modes explained
+QUICK_START_DATABASE.md - 5-minute quick start
+COMMANDS_REFERENCE.txt - Copy-paste commands
+✅ Files Added/Modified
+✅ database.py - SQLAlchemy ORM
+✅ database_cli.py - CLI tool
+✅ init_database.py - Initialization
+✅ query_database.py - Query script
+✅ main.py - Updated with DB init
+✅ microservice.py - 8 new API endpoints
+✅ chatbot_ui.py - Database Viewer tab
+✅ requirements.txt - Added sqlalchemy, tabulate
+🚀 Ready to Use!
+
+# One-time setup
+pip install -r requirements.txt
+python init_database.py
+
+# Run the system
+python main.py --mode full
+# Opens http://localhost:8501
+
+--------------
+
+
+--> coninue // it will remember the thread and continue from same last point if intrupted/any error.
+---PromptEnd
+
+
+Failed to authenticate. API Error: 403 403: {'error': "Content blocked: harmful_violence category keyword 'kill' detected (severity: medium)", 'category': 'harmful_violence', 'keyword': 'kill', 'severity': 'medium', 'guardrail_name': 'LIteLLM_Content_Filter', 'guardrail_mode': 'pre_call'}
+
+--> follow minimal, focused, error-specific additions without refactoring or over-scoping the implementation, now remove - and + sign and decimals from Annual Income, requested loan amount and Existing debt from UI
+--PromptEnd
+
